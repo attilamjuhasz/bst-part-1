@@ -53,18 +53,48 @@ class BST {
 
     void remove(int key){
 
-        if (root.key == key){
-            if (root.left == null) return;
-            else root = deleteMain(root.left);
+        if (search(key)){
+            if (root.key == key){
+                if (root.left == null) root = root.right;
+                else {
+                    if (root.left.right == null) root = root.left;
+                    else{
+                        Node n = deleteMain(root.left);
+                        Node nDaOne = new Node(n.right.key);
+                        n.right = n.right.left;
+                        nDaOne.left = root.left;
+                        nDaOne.right = root.right;
+                        root = nDaOne;
+                    }
+                }
+            }
+            else {
+                Node n = removeHelper(key, root);
+            }
         }
+
+        
 
     }
 
     private Node deleteMain(Node r){
-        if (r.right == null){
+        if (r.right.right == null){
             return r;
         }
+        else return deleteMain(r.right);
     }
+
+    private Node removeHelper(int key, Node r) {
+
+        if (r.left.key == key){
+            return r;
+        }
+        if (r.right.key == key){
+            return r;
+        }
+
+    }
+    
 
     public String toString(){
         
@@ -73,23 +103,19 @@ class BST {
     public static void main (String[] args){
 
 
-        Node root = new Node(5);
+        Node root = new Node(100);
 
         BST tree = new BST(root);
 
-        tree.insert(6);
-        tree.insert(2);
-        tree.insert(-2);
-        tree.insert(10);
-        tree.insert(4);
+        tree.insert(7);
+        tree.insert(50);
+        tree.insert(70);
+        tree.insert(60);
+        tree.insert(110);
         
-        System.out.println(tree.search(-2));
-        System.out.println(tree.search(2));
-        System.out.println(tree.search(4));
-        System.out.println(tree.search(5));
-        System.out.println(tree.search(6));
-        System.out.println(tree.search(10));
-        System.out.println(tree.search(0));
+        tree.remove(100);
+        System.out.println(tree.root.right.key);
+
     }
 
 }
