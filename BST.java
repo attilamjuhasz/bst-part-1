@@ -70,6 +70,17 @@ class BST {
             }
             else {
                 Node n = removeHelper(key, root);
+                if (n.left != null && n.left.key == key){
+                    Node del = n.left;
+                    if ((del.left != null && del.left.key == key && del.right == null) || (del.right != null && del.right.key == key && del.left == null)){
+                        if (del.right == null){
+                            n.left = del.left;
+                        }
+                        else{
+                            n.left = del.right;
+                        }
+                    }
+                }
             }
         }
 
@@ -86,11 +97,13 @@ class BST {
 
     private Node removeHelper(int key, Node r) {
 
-        if (r.left.key == key){
-            return r;
+        if (r.left != null && r.left.key == key) return r;
+        else if (r.right != null && r.right.key == key) return r;
+        else if (r.key > key){
+            return removeHelper(key, r.left);    
         }
-        if (r.right.key == key){
-            return r;
+        else {
+            return removeHelper(key, r.right);
         }
 
     }
