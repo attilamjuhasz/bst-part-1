@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 class BST {
 
     private Node root;
@@ -59,7 +61,7 @@ class BST {
                 else {
                     if (root.left.right == null) root = root.left;
                     else{
-                        Node n = deleteMain(root.left);
+                        Node n = removeDoubleTreeHelper(root.left);
                         Node nDaOne = new Node(n.right.key);
                         n.right = n.right.left;
                         nDaOne.left = root.left;
@@ -72,12 +74,53 @@ class BST {
                 Node n = removeHelper(key, root);
                 if (n.left != null && n.left.key == key){
                     Node del = n.left;
-                    if ((del.left != null && del.left.key == key && del.right == null) || (del.right != null && del.right.key == key && del.left == null)){
+                    if (del.left == null && del.right == null){
+                        n.left = null;
+                    }
+                    else if ((del.left != null && del.right == null) || (del.right != null && del.left == null)){
                         if (del.right == null){
                             n.left = del.left;
                         }
                         else{
                             n.left = del.right;
+                        }
+                    }
+                    else{
+                        if (del.left.right == null){
+                            del.left.right = del.right;
+                        }
+                        else{
+                            Node aN = removeDoubleTreeHelper(del.left);
+                            Node runningOutOfVariableNamesNode = new Node(aN.right.key);
+                            n.left = runningOutOfVariableNamesNode;
+                            runningOutOfVariableNamesNode.left = aN;
+                            runningOutOfVariableNamesNode.right = del.right;
+                        }
+                    }
+                }
+                else {
+                    Node del = n.left;
+                    if (del.left == null && del.right == null){
+                        n.left = null;
+                    }
+                    else if ((del.left != null && del.right == null) || (del.right != null && del.left == null)){
+                        if (del.right == null){
+                            n.left = del.left;
+                        }
+                        else{
+                            n.left = del.right;
+                        }
+                    }
+                    else{
+                        if (del.left.right == null){
+                            del.left.right = del.right;
+                        }
+                        else{
+                            Node aN = removeDoubleTreeHelper(del.left);
+                            Node runningOutOfVariableNamesNode = new Node(aN.right.key);
+                            n.left = runningOutOfVariableNamesNode;
+                            runningOutOfVariableNamesNode.left = aN;
+                            runningOutOfVariableNamesNode.right = del.right;
                         }
                     }
                 }
@@ -88,11 +131,11 @@ class BST {
 
     }
 
-    private Node deleteMain(Node r){
+    private Node removeDoubleTreeHelper(Node r){
         if (r.right.right == null){
             return r;
         }
-        else return deleteMain(r.right);
+        else return removeDoubleTreeHelper(r.right);
     }
 
     private Node removeHelper(int key, Node r) {
@@ -107,11 +150,41 @@ class BST {
         }
 
     }
+
+    private Node removeHelperTwo(Node n){
+        Node del = n.left;
+        if (del.left == null && del.right == null){
+            n.left = null;
+        }
+        else if ((del.left != null && del.right == null) || (del.right != null && del.left == null)){
+            if (del.right == null){
+                n.left = del.left;
+            }
+            else{
+                n.left = del.right;
+            }
+        }
+        else{
+            if (del.left.right == null){
+                del.left.right = del.right;
+            }
+            else{
+                Node aN = removeDoubleTreeHelper(del.left);
+                Node runningOutOfVariableNamesNode = new Node(aN.right.key);
+                n.left = runningOutOfVariableNamesNode;
+                runningOutOfVariableNamesNode.left = aN;
+                runningOutOfVariableNamesNode.right = del.right;
+            }
+        }
+    }
     
 
     public String toString(){
         
     }
+
+    private void toStringHelper(Node n, int level, ArrayList<ArrayList<Integer>> out){
+        }
 
     public static void main (String[] args){
 
@@ -120,11 +193,19 @@ class BST {
 
         BST tree = new BST(root);
 
-        tree.insert(7);
         tree.insert(50);
-        tree.insert(70);
+        tree.insert(200);
+        tree.insert(25);
+        tree.insert(75);
         tree.insert(60);
-        tree.insert(110);
+        tree.insert(90);
+        tree.insert(80);
+        tree.insert(95);
+        tree.insert(77);
+        tree.insert(85);
+        tree.insert(95);
+        tree.insert(91);
+        tree.insert(97);
         
         tree.remove(100);
         System.out.println(tree.root.right.key);
