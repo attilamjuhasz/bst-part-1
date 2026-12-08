@@ -73,7 +73,9 @@ class BST {
             }
             else {
                 Node n = removeHelper(key, root);
+                System.out.println("found "+n.key+" above "+key);
                 if (n.left != null && n.left.key == key){
+                    System.out.println("and the key is to the left of the parent");
                     Node del = n.left;
                     if (del.left == null && del.right == null){
                         n.left = null;
@@ -89,10 +91,14 @@ class BST {
                     else{
                         if (del.left.right == null){
                             del.left.right = del.right;
+                            n.right = del.left;
                         }
                         else{
                             Node aN = removeDoubleTreeHelper(del.left);
-                            Node runningOutOfVariableNamesNode = new Node(aN.right.key);
+                            Node runningOutOfVariableNamesNode = aN.right;
+                            while (runningOutOfVariableNamesNode.right != null){
+                                runningOutOfVariableNamesNode = runningOutOfVariableNamesNode.right;
+                            }
                             n.left = runningOutOfVariableNamesNode;
                             runningOutOfVariableNamesNode.left = aN;
                             runningOutOfVariableNamesNode.right = del.right;
@@ -100,26 +106,31 @@ class BST {
                     }
                 }
                 else {
-                    Node del = n.left;
+                      System.out.println("and the key is to the right of the parent");
+                    Node del = n.right;
                     if (del.left == null && del.right == null){
                         n.left = null;
                     }
                     else if ((del.left != null && del.right == null) || (del.right != null && del.left == null)){
                         if (del.right == null){
-                            n.left = del.left;
+                            n.right = del.left;
                         }
                         else{
-                            n.left = del.right;
+                            n.right = del.right;
                         }
                     }
                     else{
                         if (del.left.right == null){
                             del.left.right = del.right;
+                            n.right = del.left;
                         }
                         else{
                             Node aN = removeDoubleTreeHelper(del.left);
-                            Node runningOutOfVariableNamesNode = new Node(aN.right.key);
-                            n.left = runningOutOfVariableNamesNode;
+                            Node runningOutOfVariableNamesNode = aN.right;
+                            while (runningOutOfVariableNamesNode.right != null){
+                                runningOutOfVariableNamesNode = runningOutOfVariableNamesNode.right;
+                            }
+                            n.right = runningOutOfVariableNamesNode;
                             runningOutOfVariableNamesNode.left = aN;
                             runningOutOfVariableNamesNode.right = del.right;
                         }
@@ -152,33 +163,6 @@ class BST {
 
     }
 
-    private Node removeHelperTwo(Node n){
-        Node del = n.left;
-        if (del.left == null && del.right == null){
-            n.left = null;
-        }
-        else if ((del.left != null && del.right == null) || (del.right != null && del.left == null)){
-            if (del.right == null){
-                n.left = del.left;
-            }
-            else{
-                n.left = del.right;
-            }
-        }
-        else{
-            if (del.left.right == null){
-                del.left.right = del.right;
-            }
-            else{
-                Node aN = removeDoubleTreeHelper(del.left);
-                Node runningOutOfVariableNamesNode = new Node(aN.right.key);
-                n.left = runningOutOfVariableNamesNode;
-                runningOutOfVariableNamesNode.left = aN;
-                runningOutOfVariableNamesNode.right = del.right;
-            }
-        }
-    }
-    
 
     public String toString(){
         String str = "";
@@ -192,6 +176,8 @@ class BST {
                 else str = str + " " + out.get(row).get(col);
             }
         }
+
+        out.clear();
 
         return str;
     }
@@ -220,6 +206,7 @@ class BST {
         }
     }
 
+    //Run
     public static void main (String[] args){
 
 
@@ -241,9 +228,8 @@ class BST {
         tree.insert(91);
         tree.insert(97);
         
-        // tree.remove(95);
-        // //System.out.println(tree.root.left.right.right.right.right.key);
-        // System.out.println(tree.root.left.right.right.right.key);
+        tree.remove(75);
+        System.out.println(tree.root.left.right.right.right.key);
 
         System.out.println(tree.toString());
     }
