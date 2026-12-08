@@ -3,7 +3,7 @@ import java.util.ArrayList;
 class BST {
 
     private Node root;
-    private ArrayList<ArrayList<Integer>> out;
+    private ArrayList<ArrayList<Integer>> out = new ArrayList<>();
 
     public BST()
     {
@@ -186,7 +186,12 @@ class BST {
         
         toStringHelper(root, 0);
 
-        for (~~~)
+        for (int row = 0; row < out.size(); row++){
+            for (int col = 0; col < out.get(row).size(); col++){
+                if (str.equals("")) str = "" + out.get(row).get(col);
+                else str = str + " " + out.get(row).get(col);
+            }
+        }
 
         return str;
     }
@@ -195,13 +200,13 @@ class BST {
         if (n.equals(root)){
             toStringArrayListAdder(n, level);   
         }
-        if (n.right != null){
-            toStringArrayListAdder(n.right, level+1);
-            toStringHelper(n.right, level+1);
-        }
         if (n.left != null){
             toStringArrayListAdder(n.left, level+1);
             toStringHelper(n.left, level+1);
+        }
+        if (n.right != null){
+            toStringArrayListAdder(n.right, level+1);
+            toStringHelper(n.right, level+1);
         }
     }
 
@@ -236,15 +241,11 @@ class BST {
         tree.insert(91);
         tree.insert(97);
         
-        tree.remove(95);
-        //System.out.println(tree.root.left.right.right.right.right.key);
-        System.out.println(tree.root.left.right.right.right.key);
+        // tree.remove(95);
+        // //System.out.println(tree.root.left.right.right.right.right.key);
+        // System.out.println(tree.root.left.right.right.right.key);
 
-        // ArrayList<ArrayList<Integer>> out = new ArrayList<>();
-        // out.add(new ArrayList<Integer>());
-        // out.get(0).add(root.key);
-        // System.out.println(out.get(0).get(0));
-
+        System.out.println(tree.toString());
     }
 
 }
