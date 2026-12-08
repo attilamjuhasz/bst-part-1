@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import javax.sound.sampled.SourceDataLine;
 
 class BST {
 
@@ -15,11 +16,14 @@ class BST {
     }
 
    
-
+    //precondition: key must not already be in the tree
+    //postcondition: adds the key value into the correct spot in the tree
     void insert(int key){
         insertHelper(key, root);
     }
 
+    //precondition: key is not a duplicate
+    //postcondition: helps insert methods by adding the key value into the correct spot in the tree
     private void insertHelper(int key, Node r) {
         if (r.key > key){ 
             if (r.left == null) r.left = new Node(key);
@@ -31,12 +35,15 @@ class BST {
         }
     }
 
+    //precondition: key must be defined
+    //postcondition: returns true if the key is found in the tree, false otherwise
     boolean search(int key){
 
         return searchHelper(key, root);        
 
     }
-
+    //precondition: key and r must be defined
+    //postcondition: helps search method by returning true if the key is found in the tree, false otherwise
     private boolean searchHelper(int key, Node r) {
         
         boolean ans = false;
@@ -54,13 +61,18 @@ class BST {
         return ans;
     }
 
+    //precondition: key must be defined and there must not be a duplicate of it in the tree
+    //postcondition: removes the key if it is in the tree
     void remove(int key){
 
         if (search(key)){
             if (root.key == key){
                 if (root.left == null) root = root.right;
                 else {
-                    if (root.left.right == null) root = root.left;
+                    if (root.left.right == null){
+                        root.left.right = root.right;
+                        root = root.left;
+                    }
                     else{
                         Node n = removeDoubleTreeHelper(root.left);
                         Node nDaOne = new Node(n.right.key);
@@ -73,9 +85,7 @@ class BST {
             }
             else {
                 Node n = removeHelper(key, root);
-                System.out.println("found "+n.key+" above "+key);
                 if (n.left != null && n.left.key == key){
-                    System.out.println("and the key is to the left of the parent");
                     Node del = n.left;
                     if (del.left == null && del.right == null){
                         n.left = null;
@@ -91,25 +101,23 @@ class BST {
                     else{
                         if (del.left.right == null){
                             del.left.right = del.right;
-                            n.right = del.left;
+                            n.left = del.left;
                         }
                         else{
                             Node aN = removeDoubleTreeHelper(del.left);
                             Node runningOutOfVariableNamesNode = aN.right;
-                            while (runningOutOfVariableNamesNode.right != null){
-                                runningOutOfVariableNamesNode = runningOutOfVariableNamesNode.right;
-                            }
-                            n.left = runningOutOfVariableNamesNode;
-                            runningOutOfVariableNamesNode.left = aN;
+                            Node roovnnLeftChild = runningOutOfVariableNamesNode.left;
+                            runningOutOfVariableNamesNode.left = del.left;
                             runningOutOfVariableNamesNode.right = del.right;
+                            aN.right = roovnnLeftChild;
+                            n.left = runningOutOfVariableNamesNode;
                         }
                     }
                 }
                 else {
-                      System.out.println("and the key is to the right of the parent");
                     Node del = n.right;
                     if (del.left == null && del.right == null){
-                        n.left = null;
+                        n.right = null;
                     }
                     else if ((del.left != null && del.right == null) || (del.right != null && del.left == null)){
                         if (del.right == null){
@@ -127,12 +135,11 @@ class BST {
                         else{
                             Node aN = removeDoubleTreeHelper(del.left);
                             Node runningOutOfVariableNamesNode = aN.right;
-                            while (runningOutOfVariableNamesNode.right != null){
-                                runningOutOfVariableNamesNode = runningOutOfVariableNamesNode.right;
-                            }
-                            n.right = runningOutOfVariableNamesNode;
-                            runningOutOfVariableNamesNode.left = aN;
+                            Node roovnnLeftChild = runningOutOfVariableNamesNode.left;
+                            runningOutOfVariableNamesNode.left = del.left;
                             runningOutOfVariableNamesNode.right = del.right;
+                            aN.right = roovnnLeftChild;
+                            n.right = runningOutOfVariableNamesNode;
                         }
                     }
                 }
@@ -143,6 +150,8 @@ class BST {
 
     }
 
+    //precondition: r must be defined
+    //postcondition: helps remove by returning a node where node.right is defined but node.right.right is not
     private Node removeDoubleTreeHelper(Node r){
         if (r.right.right == null){
             return r;
@@ -150,6 +159,8 @@ class BST {
         else return removeDoubleTreeHelper(r.right);
     }
 
+    //precondition: key and r must be defined
+    //postcondition: helps remove by returning a node that has one of its children's value as key
     private Node removeHelper(int key, Node r) {
 
         if (r.left != null && r.left.key == key) return r;
@@ -164,6 +175,8 @@ class BST {
     }
 
 
+    //precondition: out, root, and tree is defined
+    //postcondition: returns a string of every value in the tree going from left to right, up to down
     public String toString(){
         String str = "";
         
@@ -182,6 +195,8 @@ class BST {
         return str;
     }
 
+    //precondition: n and level must be defined
+    //postcondition: helps toString method by defining the 2d array list "out" by having each row be the specific level in the tree and have it read from left to right in each row
     private void toStringHelper(Node n, int level){
         if (n.equals(root)){
             toStringArrayListAdder(n, level);   
@@ -196,6 +211,8 @@ class BST {
         }
     }
 
+    //precondition: n, out, and level are defined
+    //postcondition: helps toString by actually adding the specific node's value to the correct sport in the arraylist
     private void toStringArrayListAdder(Node n, int level){
         if (out.size() == level){
             out.add(new ArrayList<Integer>());
@@ -214,24 +231,19 @@ class BST {
 
         BST tree = new BST(root);
 
+        System.out.println(tree.search(100));
+
         tree.insert(50);
         tree.insert(200);
-        tree.insert(25);
-        tree.insert(75);
-        tree.insert(60);
-        tree.insert(90);
-        tree.insert(80);
-        tree.insert(95);
-        tree.insert(77);
-        tree.insert(85);
-        tree.insert(95);
-        tree.insert(91);
-        tree.insert(97);
-        
-        tree.remove(75);
-        System.out.println(tree.root.left.right.right.right.key);
-
+        tree.insert(150);
+        tree.insert(130);
+        tree.insert(175);
+        tree.insert(140);
+        tree.insert(135);
+        tree.remove(150);
         System.out.println(tree.toString());
+
+
     }
 
 }
