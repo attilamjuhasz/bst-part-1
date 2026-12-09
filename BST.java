@@ -226,12 +226,14 @@ class BST {
     private void rotateLeft(Node subRoot, Node prev){
         Node replacer = subRoot.right;
         subRoot.right = replacer.left;
-        prev.left = replacer;
+        if (prev.right != null && prev.right.key == subRoot.key) prev.right = replacer;
+        else prev.left = replacer;
     }
     private void rotateRight(Node subRoot, Node prev){
         Node replacer = subRoot.left;
         subRoot.left = replacer.right;
-        prev.right = replacer;
+        if (prev.right != null && prev.right.key == subRoot.key) prev.right = replacer;
+        else prev.left = replacer;
     }
 
     //Run
