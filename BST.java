@@ -223,12 +223,17 @@ class BST {
         }
     }
 
+    //precondition: subRoot and prev are defined and subRoot is a child of prev
+    //postcondition: rotates subRoot to the left
     private void rotateLeft(Node subRoot, Node prev){
         Node replacer = subRoot.right;
         subRoot.right = replacer.left;
         if (prev.right != null && prev.right.key == subRoot.key) prev.right = replacer;
         else prev.left = replacer;
     }
+
+    //precondition: subRoot and prev are defined and subRoot is a child of prev
+    //postcondition: rotates subRoot to the right
     private void rotateRight(Node subRoot, Node prev){
         Node replacer = subRoot.left;
         subRoot.left = replacer.right;
