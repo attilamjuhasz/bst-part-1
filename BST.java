@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import javax.sound.sampled.SourceDataLine;
 
 class BST {
 
@@ -223,42 +222,60 @@ class BST {
         }
     }
 
-    //precondition: subRoot and prev are defined and subRoot is a child of prev
+    //precondition: subRoot and prev are defined and subRoot is a child of prev. prev can be null only if it is root
     //postcondition: rotates subRoot to the left
-    private void rotateLeft(Node subRoot, Node prev){
-        Node replacer = subRoot.right;
-        subRoot.right = replacer.left;
-        if (prev.right != null && prev.right.key == subRoot.key) prev.right = replacer;
-        else prev.left = replacer;
+    public void rotateLeft(Node subRoot, Node prev){
+        Node replacer = subRoot.right; // 30
+        subRoot.right = replacer.left; // null
+        replacer.left = subRoot;
+        if (subRoot.equals(root)) root = replacer;
+        else{
+            if (prev.right != null && prev.right.equals(subRoot)) prev.right = replacer;
+            else prev.left = replacer;
+        }
     }
 
-    //precondition: subRoot and prev are defined and subRoot is a child of prev
+    //precondition: subRoot and prev are defined and subRoot is a child of prev. prev can be null only if it is root
     //postcondition: rotates subRoot to the right
-    private void rotateRight(Node subRoot, Node prev){
-        Node replacer = subRoot.left;
-        subRoot.left = replacer.right;
-        if (prev.right != null && prev.right.key == subRoot.key) prev.right = replacer;
-        else prev.left = replacer;
+    public void rotateRight(Node subRoot, Node prev){
+        Node replacer = subRoot.left; // 10
+        subRoot.left = replacer.right; // null
+        replacer.right = subRoot;
+        if (subRoot.equals(root)) root = replacer;
+        else{
+            if (prev.right != null && prev.right.equals(subRoot)) prev.right = replacer;
+            else prev.left = replacer;
+        }
     }
 
     //Run
     public static void main (String[] args){
 
 
-        Node root = new Node(100);
+        // Node root = new Node(100);
+
+        // BST tree = new BST(root);
+
+        // System.out.println(tree.search(100));
+
+        // tree.insert(50);
+        // tree.insert(200);
+        // tree.insert(150);
+        // tree.insert(130);
+        // tree.insert(175);
+        // tree.insert(140);
+        // tree.insert(135);
+        // tree.remove(150);
+        // System.out.println(tree.toString());
+
+        Node root = new Node(10);
 
         BST tree = new BST(root);
 
-        System.out.println(tree.search(100));
-
-        tree.insert(50);
-        tree.insert(200);
-        tree.insert(150);
-        tree.insert(130);
-        tree.insert(175);
-        tree.insert(140);
-        tree.insert(135);
-        tree.remove(150);
+        tree.insert(20);
+        tree.insert(15);
+        tree.insert(30);
+        tree.rotateLeft(root, null);
         System.out.println(tree.toString());
 
 
