@@ -248,6 +248,21 @@ class BST {
         }
     }
 
+    private int height(Node node){
+        return heightHelper(node, 0);
+    }
+
+    private int heightHelper(Node node, int height){
+        if (node.left != null){
+            height++;
+            heightHelper(node, height);
+        }
+        if (node.right != null){
+            height++;
+            heightHelper(node, height);
+        }
+    }
+
     //Run
     public static void main (String[] args){
 
