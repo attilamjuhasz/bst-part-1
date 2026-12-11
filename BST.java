@@ -4,6 +4,8 @@ class BST {
 
     private Node root;
     private ArrayList<ArrayList<Integer>> out = new ArrayList<>();
+    private int height = 0;
+    private int max = 0;
 
     public BST()
     {
@@ -225,8 +227,8 @@ class BST {
     //precondition: subRoot and prev are defined and subRoot is a child of prev. prev can be null only if it is root
     //postcondition: rotates subRoot to the left
     public void rotateLeft(Node subRoot, Node prev){
-        Node replacer = subRoot.right; // 30
-        subRoot.right = replacer.left; // null
+        Node replacer = subRoot.right;
+        subRoot.right = replacer.left;
         replacer.left = subRoot;
         if (subRoot.equals(root)) root = replacer;
         else{
@@ -238,8 +240,8 @@ class BST {
     //precondition: subRoot and prev are defined and subRoot is a child of prev. prev can be null only if it is root
     //postcondition: rotates subRoot to the right
     public void rotateRight(Node subRoot, Node prev){
-        Node replacer = subRoot.left; // 10
-        subRoot.left = replacer.right; // null
+        Node replacer = subRoot.left;
+        subRoot.left = replacer.right;
         replacer.right = subRoot;
         if (subRoot.equals(root)) root = replacer;
         else{
@@ -248,19 +250,30 @@ class BST {
         }
     }
 
-    private int height(Node node){
-        return heightHelper(node, 0);
+    public int height(Node node){
+        heightHelper(node, height);
+        int ret = max + 1;
+        max = 0;
+        height = 0;
+        return ret;
     }
 
-    private int heightHelper(Node node, int height){
+    private void heightHelper(Node node, int height){
+        boolean wentLeft = false;
         if (node.left != null){
             height++;
-            heightHelper(node, height);
+            heightHelper(node.left, height);
+            wentLeft = true;
+        }
+        if (wentLeft){
+            if (height > max) max = height;
+            height--;
         }
         if (node.right != null){
             height++;
-            heightHelper(node, height);
+            heightHelper(node.right, height);
         }
+        if (height > max) max = height;
     }
 
     //Run
@@ -283,15 +296,33 @@ class BST {
         // tree.remove(150);
         // System.out.println(tree.toString());
 
+        // Node root = new Node(10);
+
+        // BST tree = new BST(root);
+
+        // tree.insert(20);
+        // tree.insert(15);
+        // tree.insert(30);
+        // tree.rotateLeft(root, null);
+        // System.out.println(tree.toString());
+
         Node root = new Node(10);
 
         BST tree = new BST(root);
 
-        tree.insert(20);
+        tree.insert(50);
+        tree.insert(10);
+        tree.insert(70);
+        tree.insert(90);
+        tree.insert(60);
+        tree.insert(55);
+        tree.insert(65);
+        tree.insert(13);
+        tree.insert(14);
         tree.insert(15);
-        tree.insert(30);
-        tree.rotateLeft(root, null);
-        System.out.println(tree.toString());
+        tree.insert(16);
+        tree.insert(17);
+        System.out.println(tree.height(root));
 
 
     }
