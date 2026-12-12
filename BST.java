@@ -250,7 +250,10 @@ class BST {
         }
     }
 
+    //precondition: tree and node are defined
+    //postcondition: returns the depth starting from the node inputted
     public int height(Node node){
+        if (node == null) return -1;
         heightHelper(node, height);
         int ret = max + 1;
         max = 0;
@@ -258,6 +261,8 @@ class BST {
         return ret;
     }
 
+    //precondition: tree and node are defined
+    //postcondition: sets max as the corrent depth of the node
     private void heightHelper(Node node, int height){
         boolean wentLeft = false;
         if (node.left != null){
@@ -306,22 +311,18 @@ class BST {
         // tree.rotateLeft(root, null);
         // System.out.println(tree.toString());
 
-        Node root = new Node(10);
+        Node root = new Node(50);
 
         BST tree = new BST(root);
 
-        tree.insert(50);
         tree.insert(10);
-        tree.insert(70);
         tree.insert(90);
-        tree.insert(60);
-        tree.insert(55);
-        tree.insert(65);
-        tree.insert(13);
-        tree.insert(14);
-        tree.insert(15);
-        tree.insert(16);
-        tree.insert(17);
+        tree.insert(80);
+        tree.insert(5);
+        tree.insert(30);
+        tree.insert(40);
+        tree.insert(45);
+        tree.insert(1);
         System.out.println(tree.height(root));
 
 
