@@ -12,8 +12,8 @@ class BST {
          root = null;
     }
 
-    public BST(Node root) {
-        this.root = root;
+    public BST(int key) {
+        root = new Node(key);
     }
 
    
@@ -252,8 +252,8 @@ class BST {
 
     //precondition: tree and node are defined
     //postcondition: returns the depth starting from the node inputted
-    public int height(Node node){
-        if (node == null) return -1;
+    private int height(Node node){
+        if (node == null) return 0;
         heightHelper(node, height);
         int ret = max + 1;
         max = 0;
@@ -279,6 +279,10 @@ class BST {
             heightHelper(node.right, height);
         }
         if (height > max) max = height;
+    }
+
+    private int balance(Node node){
+        return height(node.right) - height(node.left);
     }
 
     //Run
@@ -311,9 +315,7 @@ class BST {
         // tree.rotateLeft(root, null);
         // System.out.println(tree.toString());
 
-        Node root = new Node(50);
-
-        BST tree = new BST(root);
+        BST tree = new BST(50);
 
         tree.insert(10);
         tree.insert(90);
@@ -323,7 +325,7 @@ class BST {
         tree.insert(40);
         tree.insert(45);
         tree.insert(1);
-        System.out.println(tree.height(root));
+        //System.out.println(tree.height(root));
 
 
     }
