@@ -281,6 +281,8 @@ class BST {
         if (height > max) max = height;
     }
 
+    //Precondition: The inputted node is defined
+    //Postcondition: Returns the balance value of the node
     private int balance(Node node){
         return height(node.right) - height(node.left);
     }
