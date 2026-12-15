@@ -35,7 +35,7 @@ class BST {
                     }
                 }
                 else{
-                    if (aft.right != null && aft.right.key == key) rotate(mid, prev);
+                    if (aft.right != null && aft.right.key == key) rotateLeft(mid, prev);
                     else {
                         rotateRight(aft, mid);
                         rotateLeft(mid, prev);
