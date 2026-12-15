@@ -21,6 +21,34 @@ class BST {
     //postcondition: adds the key value into the correct spot in the tree
     void insert(int key){
         insertHelper(key, root);
+
+        if (Math.abs(balance(root)) > 1){
+            if (balance(root) > 1){
+                Node aft = insertHelperTwo(key, root);
+                Node mid = insertHelperTwo(aft.key, root);
+                Node prev = insertHelperTwo(mid.key, root);
+                if (mid.left.equals(aft)){
+                    if (aft.left != null && aft.left.key == key) rotateRight(mid, prev);
+                    else {
+                        rotateLeft(aft, mid);
+                        rotateRight(mid, prev);
+                    }
+                }
+                else{
+                    if (aft.right != null && aft.right.key == key) rotate(mid, prev);
+                    else {
+                        rotateRight(aft, mid);
+                        rotateLeft(mid, prev);
+                    }
+                }
+            }
+        }
+    }
+
+    public static Node insertHelperTwo(int key, Node node){
+        if ((node.left != null && node.left.key == key) || (node.right != null || node.right.key == key)) return node;
+        if (node.key > key) return insertHelperTwo(key, node.left);
+        else return insertHelperTwo(key, node.right);
     }
 
     //precondition: key is not a duplicate
