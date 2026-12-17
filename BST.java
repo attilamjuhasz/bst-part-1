@@ -25,9 +25,12 @@ class BST {
         if (Math.abs(balance(root)) > 1){
             if (balance(root) > 1){
                 Node aft = insertHelperTwo(key, root);
+                System.out.println("aft: " + aft.key);
                 Node mid = insertHelperTwo(aft.key, root);
-                Node prev = insertHelperTwo(mid.key, root);
-                if (mid.left.equals(aft)){
+                System.out.println("mid: " + mid.key);
+                Node prev = null;
+                if (!mid.equals(root)) prev = insertHelperTwo(mid.key, root);
+                if (mid.left != null && mid.left.equals(aft)){
                     if (aft.left != null && aft.left.key == key) rotateRight(mid, prev);
                     else {
                         rotateLeft(aft, mid);
@@ -46,7 +49,7 @@ class BST {
     }
 
     public static Node insertHelperTwo(int key, Node node){
-        if ((node.left != null && node.left.key == key) || (node.right != null || node.right.key == key)) return node;
+        if ((node.left != null && node.left.key == key) || (node.right != null && node.right.key == key)) return node;
         if (node.key > key) return insertHelperTwo(key, node.left);
         else return insertHelperTwo(key, node.right);
     }
@@ -255,10 +258,10 @@ class BST {
     //precondition: subRoot and prev are defined and subRoot is a child of prev. prev can be null only if it is root
     //postcondition: rotates subRoot to the left
     public void rotateLeft(Node subRoot, Node prev){
-        Node replacer = subRoot.right;
-        subRoot.right = replacer.left;
-        replacer.left = subRoot;
-        if (subRoot.equals(root)) root = replacer;
+        Node replacer = subRoot.right; // 2
+        subRoot.right = replacer.left; // null
+        replacer.left = subRoot; // 1
+        if (subRoot.key == root.key) root = replacer;
         else{
             if (prev.right != null && prev.right.equals(subRoot)) prev.right = replacer;
             else prev.left = replacer;
@@ -345,17 +348,11 @@ class BST {
         // tree.rotateLeft(root, null);
         // System.out.println(tree.toString());
 
-        BST tree = new BST(50);
+        BST tree = new BST(3);
 
-        tree.insert(10);
-        tree.insert(90);
-        tree.insert(80);
-        tree.insert(5);
-        tree.insert(30);
-        tree.insert(40);
-        tree.insert(45);
         tree.insert(1);
-        //System.out.println(tree.height(root));
+        tree.insert(2);
+        System.out.println(tree.toString());
 
 
     }
