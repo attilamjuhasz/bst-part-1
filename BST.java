@@ -340,9 +340,11 @@ class BST {
 
         BST tree = new BST(100);
 
-        tree.insert(1);
+        tree.insert(50);
         tree.insert(200);
+        tree.insert(1);
         tree.insert(150);
+        tree.insert(175);
         tree.remove(1);
         System.out.println(tree.toString());
 
