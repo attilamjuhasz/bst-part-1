@@ -338,33 +338,6 @@ class BST {
     //Run
     public static void main (String[] args){
 
-
-        // Node root = new Node(100);
-
-        // BST tree = new BST(root);
-
-        // System.out.println(tree.search(100));
-
-        // tree.insert(50);
-        // tree.insert(200);
-        // tree.insert(150);
-        // tree.insert(130);
-        // tree.insert(175);
-        // tree.insert(140);
-        // tree.insert(135);
-        // tree.remove(150);
-        // System.out.println(tree.toString());
-
-        // Node root = new Node(10);
-
-        // BST tree = new BST(root);
-
-        // tree.insert(20);
-        // tree.insert(15);
-        // tree.insert(30);
-        // tree.rotateLeft(root, null);
-        // System.out.println(tree.toString());
-
         BST tree = new BST(100);
 
         tree.insert(1);
