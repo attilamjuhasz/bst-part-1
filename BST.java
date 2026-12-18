@@ -178,6 +178,23 @@ class BST {
             }
         }
 
+        if (Math.abs(balance(root)) > 1){
+            if (root.key > key){
+                if (root.right.right == null){
+                    rotateRight(root.right, root);
+                    rotateLeft(root, null);
+                }
+                else rotateLeft(root, null);
+            }
+            else {
+                if (root.left.left == null){
+                    rotateLeft(root.left, root);
+                    rotateRight(root, null);
+                }
+                else rotateRight(root, null);
+            }
+        }
+
         
 
     }
@@ -348,10 +365,12 @@ class BST {
         // tree.rotateLeft(root, null);
         // System.out.println(tree.toString());
 
-        BST tree = new BST(3);
+        BST tree = new BST(100);
 
         tree.insert(1);
-        tree.insert(2);
+        tree.insert(200);
+        tree.insert(150);
+        tree.remove(1);
         System.out.println(tree.toString());
 
 
