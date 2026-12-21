@@ -97,6 +97,8 @@ class BST {
     //postcondition: removes the key if it is in the tree
     void remove(int key){
 
+        Node rPrev = removeHelper(key, root);
+
         if (search(key)){
             if (root.key == key){
                 if (root.left == null) root = root.right;
@@ -178,24 +180,7 @@ class BST {
             }
         }
 
-        if (Math.abs(balance(root)) > 1){
-            if (root.key > key){
-                if (root.right.right == null){
-                    rotateRight(root.right, root);
-                    rotateLeft(root, null);
-                }
-                else rotateLeft(root, null);
-            }
-            else {
-                if (root.left.left == null){
-                    rotateLeft(root.left, root);
-                    rotateRight(root, null);
-                }
-                else rotateRight(root, null);
-            }
-        }
-
-        
+        removeHelperTwo(rPrev.key, root);
 
     }
 
@@ -221,6 +206,34 @@ class BST {
             return removeHelper(key, r.right);
         }
 
+    }
+
+    private void removeHelperTwo(int key, Node r){
+        if (r.key > key) removeHelperTwo(key, r.left);    
+        else removeHelperTwo(key, r.right);
+        if (Math.abs(balance(r)) > 1){
+            if (balance(r) > 1){
+                Node p = removeHelper(r.key, root);
+                if (r.right.right == null){
+                    rotateRight(r.right, r);
+                    rotateLeft(r, p);
+
+                }
+                else{
+                    rotateLeft(r, p);
+                }
+            }
+            else{
+                Node p = removeHelper(r.key, root);
+                if (r.left.left == null){
+                    rotateLeft(r.left, r);
+                    rotateRight(r, p);
+                }
+                else {
+                    rotateRight(r, p);
+                }
+            }
+        }
     }
 
 
