@@ -22,69 +22,30 @@ class BST {
     void insert(int key){
         insertHelper(key, root);
 
-        insertHelperThree(key, root);
+        insertHelperTwo(key, root);
 
-        // if (Math.abs(balance(root)) > 1){
-        //     if (balance(root) > 1){
-        //         Node aft = insertHelperTwo(key, root);
-        //         System.out.println("aft: " + aft.key);
-        //         Node mid = insertHelperTwo(aft.key, root);
-        //         System.out.println("mid: " + mid.key);
-        //         Node prev = null;
-        //         if (!mid.equals(root)) prev = insertHelperTwo(mid.key, root);
-        //         if (mid.left != null && mid.left.equals(aft)){
-        //             if (aft.left != null && aft.left.key == key) rotateRight(mid, prev);
-        //             else {
-        //                 rotateLeft(aft, mid);
-        //                 rotateRight(mid, prev);
-        //             }
-        //         }
-        //         else{
-        //             if (aft.right != null && aft.right.key == key) rotateLeft(mid, prev);
-        //             else {
-        //                 rotateRight(aft, mid);
-        //                 rotateLeft(mid, prev);
-        //             }
-        //         }
-        //     }
-        // }
     }
 
-    private void insertHelperThree(int key, Node r){
-        if (r.key > key) insertHelperThree(key, r.left);    
-        else if (r.key < key) insertHelperThree(key, r.right);
+    //precondition: key and r are defined
+    //postcondition: keeps tree balance when inserting a new node
+    private void insertHelperTwo(int key, Node r){
+        if (r.key > key) insertHelperTwo(key, r.left);    
+        else if (r.key < key) insertHelperTwo(key, r.right);
         if (Math.abs(balance(r)) > 1){
             if (balance(r) > 1){
                 Node p = null;
                 if (!r.equals(root)) p = removeHelper(r.key, root);
-                if (r.right.right == null){
-                    rotateRight(r.right, r);
-                    rotateLeft(r, p);
-
-                }
-                else{
-                    rotateLeft(r, p);
-                }
+                if (balance(r.right) < 0) rotateRight(r.right, r);
+                rotateLeft(r, p);
             }
-            else{
+            else if (balance(r) < -1){
                 System.out.println("pre prev: " + r.key);
                 Node p = null;
                 if (!r.equals(root)) p = removeHelper(r.key, root);
-                if (r.left.left == null){
-                    rotateLeft(r.left, r);
-                    rotateRight(r, p);
-                }
-                else {
-                    rotateRight(r, p);
-                }
+                if (balance(r.left) > 0) rotateLeft(r.left, r);
+                rotateRight(r, p);
             }
         }
-    }
-
-    public static Node insertHelperTwo(int key, Node node){
-        if ((node.left != null && node.left.key == key) || (node.right != null && node.right.key == key)) return node;
-        if (node.key > key) return insertHelperTwo(key, node.left);
-        else return insertHelperTwo(key, node.right);
     }
 
     //precondition: key is not a duplicate
@@ -129,9 +90,6 @@ class BST {
     //precondition: key must be defined and there must not be a duplicate of it in the tree
     //postcondition: removes the key if it is in the tree
     void remove(int key){
-
-        Node rPrev = removeHelper(key, root);
-
         if (search(key)){
             if (root.key == key){
                 if (root.left == null) root = root.right;
@@ -213,7 +171,7 @@ class BST {
             }
         }
 
-        removeHelperTwo(rPrev.key, root);
+        removeHelperTwo(root, null);
 
     }
 
@@ -239,35 +197,20 @@ class BST {
         }
 
     }
-
-    private void removeHelperTwo(int key, Node r){
-        if (r.key > key) removeHelperTwo(key, r.left);    
-        else if (r.key < key) removeHelperTwo(key, r.right);
-        if (Math.abs(balance(r)) > 1){
-            if (balance(r) > 1){
-                Node p = null;
-                if (!r.equals(root)) p = removeHelper(r.key, root);
-                if (r.right.right == null){
-                    rotateRight(r.right, r);
-                    rotateLeft(r, p);
-
-                }
-                else{
-                    rotateLeft(r, p);
-                }
-            }
-            else{
-                System.out.println("pre prev: " + r.key);
-                Node p = null;
-                if (!r.equals(root)) p = removeHelper(r.key, root);
-                if (r.left.left == null){
-                    rotateLeft(r.left, r);
-                    rotateRight(r, p);
-                }
-                else {
-                    rotateRight(r, p);
-                }
-            }
+    
+    //precondition: n and prev are defined
+    //postcondition: keeps tree balanced when removing a node
+    private void removeHelperTwo(Node n, Node prev){
+        if (n == null) return;
+        if (n.left != null) removeHelperTwo(n.left, n);
+        if (n.right != null) removeHelperTwo(n.right, n);
+        if (balance(n) > 1){
+            if (balance(n.right) < 0) rotateRight(n.right, n);
+            rotateLeft(n, prev);
+        }
+        else if (balance(n) < -1){
+            if (balance(n.left) > 0) rotateLeft(n.left, n);
+            rotateRight(n, prev);
         }
     }
 
@@ -386,17 +329,12 @@ class BST {
     //Run
     public static void main (String[] args){
 
-        BST tree = new BST(100);
-
-        tree.insert(50);
-        tree.insert(200);
-        tree.insert(60);
-        tree.insert(300);
-        tree.insert(70);
-        tree.insert(400);
-        tree.insert(80);
-        System.out.println(tree.toString());
-        tree.remove(400);
+        BST tree = new BST(0);
+        tree.insert(1);
+        tree.insert(2);
+        tree.insert(4);
+        tree.insert(5);
+        tree.insert(3);
         System.out.println(tree.toString());
 
 
